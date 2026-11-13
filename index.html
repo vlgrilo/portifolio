@@ -538,6 +538,11 @@
         .code-line.lvl-2 { padding-left: calc(60px + 4ch); text-indent: calc(-60px - 4ch); }
         .code-line.lvl-3 { padding-left: calc(60px + 6ch); text-indent: calc(-60px - 6ch); }
         .code-line.lvl-4 { padding-left: calc(60px + 8ch); text-indent: calc(-60px - 8ch); }
+        /* Recuo visível na primeira linha de cada nível */
+        .code-line.lvl-1 .line-num { margin-right: calc(20px + 2ch); }
+        .code-line.lvl-2 .line-num { margin-right: calc(20px + 4ch); }
+        .code-line.lvl-3 .line-num { margin-right: calc(20px + 6ch); }
+        .code-line.lvl-4 .line-num { margin-right: calc(20px + 8ch); }
         .line-num {
             color: #858585;
             display: inline-block;
@@ -1020,6 +1025,185 @@
         }
         .lm-apply-btn:hover { filter: brightness(1.12); }
         .icon-settings { cursor: pointer; }
+
+        /* ===== Medalha LPIC-1 no home ===== */
+        .home-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 34px;
+            padding: 10px 18px 10px 10px;
+            background: var(--bg-sidebar);
+            border: 1px solid #3c3c3c;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Segoe UI', sans-serif;
+            transition: border-color 0.15s, transform 0.15s;
+        }
+        .home-badge:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .home-badge img { width: 64px; height: 64px; object-fit: contain; border-radius: 8px; }
+        .home-badge strong { display: block; color: white; font-size: 15px; }
+        .home-badge small { display: block; color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+        .home-badge .hb-tag {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            color: var(--syntax-green);
+        }
+
+        /* ===== Página de certificações ===== */
+        .certs-page { font-family: 'Segoe UI', sans-serif; max-width: 900px; }
+        .certs-page .md-h1 { color: var(--syntax-blue); font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+        .certs-page .md-h1::before { content: '# '; color: var(--text-muted); }
+        .certs-page .md-sub { color: var(--text-muted); font-size: 13px; margin-bottom: 22px; }
+        .cert-card {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 24px;
+            padding: 22px;
+            background: var(--bg-sidebar);
+            border: 1px solid #3c3c3c;
+            border-radius: 12px;
+        }
+        .cert-card-badge img { width: 150px; height: 150px; object-fit: contain; }
+        .cert-card h3 { color: white; font-size: 20px; line-height: 1.3; margin-bottom: 4px; }
+        .home-badge strong { line-height: 1.3; }
+        .cert-card .cert-issuer { color: var(--text-muted); font-size: 13px; margin-bottom: 14px; }
+        .cert-meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 13px; margin-bottom: 16px; font-family: 'Consolas', 'Courier New', monospace; }
+        .cert-meta dt { color: var(--syntax-blue); }
+        .cert-meta dd { color: var(--syntax-orange); word-break: break-all; }
+        .cert-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .cert-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 1px solid #3c3c3c;
+            background: var(--bg-tabs);
+            color: var(--text-main);
+            font-size: 12.5px;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .cert-btn:hover { border-color: var(--accent); background: var(--file-hover); }
+        .cert-btn.primary { background: var(--accent); border-color: var(--accent); color: white; }
+        .cert-btn.primary:hover { filter: brightness(1.1); }
+
+        @media (max-width: 640px) {
+            .home-badge { margin-top: 26px; }
+            .cert-card { grid-template-columns: 1fr; padding: 16px; gap: 16px; justify-items: start; }
+            .cert-card-badge { justify-self: center; }
+            .cert-card-badge img { width: 120px; height: 120px; }
+            .cert-btn { flex: 1 1 100%; justify-content: center; }
+        }
+        /* ===== Visões alternativas: código (PC) x cards (celular) ===== */
+        .card-view, .card-only, .m-header, .m-nav { display: none; }
+        .yaml-link { text-decoration: none; }
+        .yaml-link:hover { text-decoration: underline; }
+
+        /* ==========================================================
+           TEMA MOBILE EM CARDS (até 640px)
+           ========================================================== */
+        @media (max-width: 640px) {
+            :root {
+                --m-bg: #121214;
+                --m-card: #1c1c20;
+                --m-border: #2c2c32;
+                --m-accent: #9cc8ff;
+                --m-chip: #1f2a3a;
+                --m-muted: #9a9aa0;
+            }
+            body { background: var(--m-bg); }
+            .app-window { background: var(--m-bg); }
+            .window-topbar, .activity-bar, .sidebar, .sidebar-backdrop, .tabs-wrapper, .status-bar { display: none !important; }
+            .editor-container, .editor-content { background: var(--m-bg); }
+            .editor-content { font-family: 'Segoe UI', system-ui, sans-serif; padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+
+            .code-view, .page-content.active.hero-container { display: none !important; }
+            .card-view, .card-only { display: block; }
+            #home-cards { display: none; }
+            #home-cards.show { display: block; }
+            .page-content, .home-cards { padding: 18px 16px 24px; }
+
+            .m-header {
+                display: flex; align-items: center; gap: 8px;
+                height: 52px; flex-shrink: 0; padding: 0 12px;
+                background: var(--m-bg); border-bottom: 1px solid var(--m-border);
+            }
+            .m-header-title { flex: 1; color: white; font-weight: 600; font-size: 16px; }
+            .m-back, .m-lang {
+                width: 36px; height: 36px; border: 0; border-radius: 10px;
+                background: transparent; color: white; font-size: 26px; line-height: 1;
+                display: flex; align-items: center; justify-content: center; cursor: pointer;
+            }
+            .m-back { visibility: hidden; margin-left: -6px; }
+            .m-back.show { visibility: visible; }
+            .m-lang img { width: 20px; height: 20px; opacity: 0.8; }
+
+            .m-nav {
+                display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 500;
+                background: rgba(18, 18, 20, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+                border-top: 1px solid var(--m-border);
+                padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+            }
+            .m-nav-item {
+                flex: 1; border: 0; background: transparent; color: var(--m-muted);
+                display: flex; flex-direction: column; align-items: center; gap: 3px;
+                font-size: 11px; font-family: inherit; padding: 4px 0; cursor: pointer;
+            }
+            .m-nav-item img { width: 22px; height: 22px; opacity: 0.55; filter: grayscale(1); }
+            .m-nav-item.active { color: var(--m-accent); }
+            .m-nav-item.active img { opacity: 1; filter: none; }
+
+            .m-title { color: white; font-size: 22px; font-weight: 600; margin: 4px 0 14px; font-family: 'Segoe UI', system-ui, sans-serif; }
+            .m-title-sm { font-size: 17px; margin-top: 22px; }
+            .m-card {
+                display: block; background: var(--m-card); border: 1px solid var(--m-border);
+                border-radius: 14px; padding: 14px; margin-bottom: 10px; color: #e6e6e6;
+                text-decoration: none; line-height: 1.5;
+            }
+            .m-card-link:active, .m-lpic:active, .m-tile:active { transform: scale(0.985); }
+            .m-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+            .m-card-head strong { color: white; font-size: 15px; font-weight: 600; line-height: 1.35; }
+            .m-sub { color: var(--m-muted); font-size: 13px; margin-top: 3px; }
+            .m-text { color: #c8c8cc; font-size: 14px; margin-top: 10px; }
+            .m-text:first-child { margin-top: 0; }
+            .m-badge { flex-shrink: 0; padding: 2px 9px; border-radius: 99px; background: #1d3324; color: #7fd08a; font-size: 11.5px; font-weight: 600; }
+            .m-arrow { color: var(--m-accent); font-style: normal; font-size: 22px; line-height: 1; margin-left: auto; }
+            .m-details { margin-top: 10px; }
+            .m-details summary { color: var(--m-accent); font-size: 13.5px; cursor: pointer; list-style: none; }
+            .m-details summary::-webkit-details-marker { display: none; }
+            .m-details summary::after { content: ' ▾'; }
+            .m-details[open] summary::after { content: ' ▴'; }
+            .m-details ul { margin: 10px 0 0 18px; color: #c8c8cc; font-size: 13.5px; }
+            .m-details li { margin-bottom: 6px; }
+
+            .m-profile { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+            .m-profile img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid var(--m-border); }
+            .m-profile h1 { color: white; font-size: 22px; font-family: 'Segoe UI', system-ui, sans-serif; }
+            .m-profile p { color: var(--m-muted); font-size: 14px; }
+            .m-lpic { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+            .m-lpic img { width: 48px; height: 48px; object-fit: contain; border-radius: 6px; }
+            .m-lpic strong { display: block; color: white; font-size: 14.5px; }
+            .m-lpic span { display: block; color: #7fd08a; font-size: 12px; }
+            .m-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 16px; }
+            .m-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 6px; border-radius: 99px; background: var(--m-chip); color: var(--m-accent); font-size: 12.5px; }
+            .m-chip img { width: 16px; height: 16px; }
+            .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+            .m-tile {
+                background: var(--m-card); border: 1px solid var(--m-border); border-radius: 14px;
+                padding: 14px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
+                color: #e6e6e6; font-size: 14px;
+            }
+            .m-tile img { width: 22px; height: 22px; }
+
+            .certs-page .md-h1 { color: white; font-size: 22px; }
+            .certs-page .md-h1::before { content: none; }
+            .cert-card { background: var(--m-card); border-color: var(--m-border); border-radius: 14px; }
+            .contacts-page .contact-card { background: var(--m-card); border-color: var(--m-border); border-radius: 14px; }
+        }
     </style>
 </head>
 
@@ -1082,6 +1266,12 @@
             </div>
         </div>
 
+        <div class="m-header">
+            <button class="m-back" id="mBack" onclick="openFile('home')" aria-label="Voltar" data-i18n-title="m-voltar" title="Voltar">‹</button>
+            <span class="m-header-title">Victor Grilo</span>
+            <button class="m-lang" onclick="openLangModal()" aria-label="Idioma"><img src="icons/icon-settings.svg" alt=""></button>
+        </div>
+
         <div class="workspace">
             <div class="activity-bar">
                 <div class="activity-group">
@@ -1125,6 +1315,9 @@
                     <li class="file-item" onclick="openFile('certificados')">
                         <span class="file-icon"><img src="icons/ext-yaml.svg" alt="yaml"></span> <span class="file-name" data-i18n="file-certificados">certificados.yaml</span>
                     </li>
+                    <li class="file-item" onclick="openFile('certificacoes')">
+                        <span class="file-icon"><img src="icons/ext-md.svg" alt="md"></span> <span class="file-name" data-i18n="file-certificacoes">certificacoes.md</span>
+                    </li>
                 </ul>
 
                 <div class="sidebar-section" style="margin-top: 15px;" data-i18n="sidebar-contacts">CONTATOS</div>
@@ -1145,6 +1338,31 @@
                 </div>
 
                 <div class="editor-content">
+
+                    <div class="card-view home-cards" id="home-cards">
+                        <div class="m-profile">
+                            <img src="img/lego.png" alt="Avatar">
+                            <div>
+                                <h1>Victor Grilo</h1>
+                                <p data-i18n="m-role">Analista de Infraestrutura Linux</p>
+                            </div>
+                        </div>
+                        <div class="m-card m-lpic" onclick="openFile('certificacoes')">
+                            <img src="https://images.credly.com/size/340x340/images/c0ffb784-86af-4e2e-8f97-fe4fff1aa57a/blob.png" onerror="this.onerror=null;this.src='certs/lpic1-badge.png'" alt="Medalha LPIC-1">
+                            <div><strong>LPIC-1 · Linux Administrator</strong><span data-i18n="home-badge-tag">✔ Certificação verificada · nov 2026</span></div>
+                            <i class="m-arrow">›</i>
+                        </div>
+                        <div class="m-chips"><span class="m-chip"><img src="icons/tech-linux.svg" alt="">Linux</span><span class="m-chip"><img src="icons/tech-haproxy.svg" alt="">HAProxy</span><span class="m-chip"><img src="icons/tech-apache.svg" alt="">Apache</span><span class="m-chip"><img src="icons/tech-nginx.svg" alt="">Nginx</span><span class="m-chip"><img src="icons/tech-docker.svg" alt="">Docker</span><span class="m-chip"><img src="icons/tech-zabbix.svg" alt="">Zabbix</span><span class="m-chip"><img src="icons/tech-grafana.svg" alt="">Grafana</span><span class="m-chip"><img src="icons/tech-automacao.svg" alt=""><span data-i18n="tech-automacao">Automação</span></span></div>
+                        <div class="m-grid">
+                            <div class="m-tile" onclick="openFile('about')"><img src="icons/icon-user.svg" alt=""><span data-i18n="m-card-sobre">Sobre</span></div>
+                            <div class="m-tile" onclick="openFile('experiencia')"><img src="icons/ext-json.svg" alt=""><span data-i18n="m-card-exp">Experiência</span></div>
+                            <div class="m-tile" onclick="openFile('formacao')"><img src="icons/ext-html.svg" alt=""><span data-i18n="m-card-formacao">Formação</span></div>
+                            <div class="m-tile" onclick="openFile('certificacoes')"><img src="icons/ext-md.svg" alt=""><span data-i18n="m-card-certs">Certificações</span></div>
+                            <div class="m-tile" onclick="openFile('certificados')"><img src="icons/ext-yaml.svg" alt=""><span data-i18n="m-card-cursos">Cursos</span></div>
+                            <div class="m-tile" onclick="openFile('contatos')"><img src="icons/contact-email.svg" alt=""><span data-i18n="m-card-contatos">Contatos</span></div>
+                        </div>
+                    </div>
+
                     <div id="page-home" class="page-content active hero-container">
 
                         <div class="hero-left">
@@ -1161,6 +1379,15 @@
                                 <div class="tech-icon-wrapper"><img class="emoji" src="icons/tech-grafana.svg" alt="Grafana"><span>Grafana</span></div>
                                 <div class="tech-icon-wrapper"><img class="emoji" src="icons/tech-automacao.svg" alt="Automação"><span data-i18n="tech-automacao">Automação</span></div>
                             </div>
+
+                            <div class="home-badge" onclick="openFile('certificacoes')" title="LPIC-1 — Linux Professional Institute">
+                                <img src="https://images.credly.com/size/340x340/images/c0ffb784-86af-4e2e-8f97-fe4fff1aa57a/blob.png" onerror="this.onerror=null;this.src='certs/lpic1-badge.png'" alt="Medalha LPIC-1">
+                                <div>
+                                    <strong>LPIC-1 · Linux Administrator</strong>
+                                    <small>Linux Professional Institute</small>
+                                    <span class="hb-tag" data-i18n="home-badge-tag">✔ Certificação verificada · nov 2026</span>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="hero-right">
@@ -1169,6 +1396,7 @@
                     </div>
 
                     <div id="page-about" class="page-content">
+                        <div class="code-view">
                         <div class="code-line"><span class="line-num">1</span><span class="keyword">&lt;html&gt;</span></div>
                         <div class="code-line lvl-1"><span class="line-num">2</span><span class="keyword">&lt;body&gt;</span></div>
                         <div class="code-line lvl-2"><span class="line-num">3</span><span class="keyword">&lt;h1&gt;</span></div>
@@ -1188,102 +1416,166 @@
                         <div class="code-line lvl-2"><span class="line-num">17</span><span class="keyword">&lt;/p&gt;</span></div>
                         <div class="code-line lvl-1"><span class="line-num">18</span><span class="keyword">&lt;/body&gt;</span></div>
                         <div class="code-line"><span class="line-num">19</span><span class="keyword">&lt;/html&gt;</span></div>
+                        </div>
+                        <div class="card-view">
+                            <h1 class="m-title" data-i18n="m-about-title">Sobre mim</h1>
+                            <div class="m-card">
+                                <p class="m-text" data-i18n="about-p1">Sou Analista de Infraestrutura Linux com experiência na administração de ambientes críticos, sustentação de aplicações e implementação de soluções de infraestrutura.</p>
+                                <p class="m-text" data-i18n="about-p2">Atuo com administração de servidores Linux (Ubuntu, Debian, Red Hat e CentOS), servidores web e de aplicação, proxy reverso (HAProxy, Apache e Nginx), monitoramento com Zabbix e Grafana, gerenciamento de certificados SSL/TLS, LDAP, LVM, Docker e automação de rotinas utilizando Shell Script, Ansible e PowerShell.</p>
+                                <p class="m-text" data-i18n="about-p3">Ao longo da minha carreira participei da sustentação de ambientes de alta disponibilidade para órgãos públicos e grandes clientes, sempre com foco em estabilidade, segurança, desempenho e resolução de incidentes. Tenho experiência na implantação de novas soluções, troubleshooting em ambientes de produção, administração de aplicações como WordPress, Joomla, Moodle, Tomcat, JBoss e WildFly, além de monitoramento e otimização da infraestrutura.</p>
+                                <p class="m-text" data-i18n="about-p4">Busco constantemente aprimorar meus conhecimentos e acompanhar novas tecnologias, acreditando que uma infraestrutura bem planejada e automatizada é essencial para garantir disponibilidade, segurança e eficiência operacional.</p>
+                            </div>
+                        </div>
                     </div>
 
                     <div id="page-experiencia" class="page-content">
-                        <div class="code-line"><span class="line-num">1</span>{</div>
-                        <div class="code-line lvl-1"><span class="line-num">2</span><span class="string" data-i18n="key-exp-root">"experiência profissional"</span>: [</div>
-                        <div class="code-line lvl-2"><span class="line-num">3</span>{</div>
-                        <div class="code-line lvl-3"><span class="line-num">4</span><span class="string" data-i18n="key-empresa">"empresa"</span>: <span class="string">"Central IT - Tecnologia em Negócios"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">5</span><span class="string" data-i18n="key-cargo">"cargo"</span>: <span class="string" data-i18n="cargo-1">"Analista de infraestrutura Junior"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">6</span><span class="string" data-i18n="key-periodo">"periodo"</span>: <span class="string" data-i18n="periodo-1">"maio de 2026 - Presente"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">7</span><span class="string" data-i18n="key-atividades">"atividades"</span>: [</div>
-                        <div class="code-line lvl-4"><span class="line-num">8</span><span class="string" data-i18n="act-1">"Administração, configuração e suporte de sistemas operacionais Linux (Ubuntu, Debian, RedHat, CentOS) e Microsoft Windows Server."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">9</span><span class="string" data-i18n="act-2">"Resolução de incidentes em servidores e suporte técnico a aplicações web e plataformas CMS (WordPress, Joomla, Moodle, Redmine)."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">10</span><span class="string" data-i18n="act-3">"Configuração e suporte de proxy reverso utilizando HAProxy, Apache e Nginx."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">11</span><span class="string" data-i18n="act-4">"Desenvolvimento de scripts para automação de rotinas utilizando Ansible, ShellScript, PowerShell e lotes (.bat)."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">12</span><span class="string" data-i18n="act-5">"Implementação, configuração e suporte de servidores web e de aplicação (Apache, Nginx, PHP, Tomcat, JBoss e WildFly)."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">13</span><span class="string" data-i18n="act-6">"Sustentação e suporte de aplicações containerizadas utilizando Docker."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">14</span><span class="string" data-i18n="act-7">"Atendimento e suporte a contratos de grande porte e infraestrutura de TI bimodal, incluindo ATI/PE, MP/MA, SES/PE e FBN/RJ."</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">15</span>]</div>
-                        <div class="code-line lvl-2"><span class="line-num">16</span>},</div>
-                        <div class="code-line lvl-2"><span class="line-num">17</span>{</div>
-                        <div class="code-line lvl-3"><span class="line-num">18</span><span class="string" data-i18n="key-empresa">"empresa"</span>: <span class="string">"Central IT - Tecnologia em Negócios"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">19</span><span class="string" data-i18n="key-cargo">"cargo"</span>: <span class="string" data-i18n="cargo-2">"Técnico de infraestrutura Linux"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">20</span><span class="string" data-i18n="key-periodo">"periodo"</span>: <span class="string" data-i18n="periodo-2">"julho de 2023 - junho de 2026"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">21</span><span class="string" data-i18n="key-atividades">"atividades"</span>: [</div>
-                        <div class="code-line lvl-4"><span class="line-num">22</span><span class="string" data-i18n="act-8">"Administração, configuração e suporte de sistemas operacionais Linux."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">23</span><span class="string" data-i18n="act-9">"Resolução de incidentes em servidores Linux e atuação em aplicações web."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">24</span><span class="string" data-i18n="act-10">"Configuração e suporte de proxy reverso."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">25</span><span class="string" data-i18n="act-11">"Gerenciamento de contas, grupos e permissões no LDAP, incluindo criação, alteração e exclusão."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">26</span><span class="string" data-i18n="act-12">"Implementação e configuração de monitoramento de componentes de infraestrutura utilizando Zabbix e Grafana."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">27</span><span class="string" data-i18n="act-13">"Criação e atualização de certificados SSL/TLS."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">28</span><span class="string" data-i18n="act-14">"Gerenciamento de volumes lógicos com alocação convencional (thick provisioning) e alocação otimizada (thin provisioning) através do LVM."</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">29</span>]</div>
-                        <div class="code-line lvl-2"><span class="line-num">30</span>},</div>
-                        <div class="code-line lvl-2"><span class="line-num">31</span>{</div>
-                        <div class="code-line lvl-3"><span class="line-num">32</span><span class="string" data-i18n="key-empresa">"empresa"</span>: <span class="string">"INPE"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">33</span><span class="string" data-i18n="key-cargo">"cargo"</span>: <span class="string" data-i18n="cargo-3">"Bolsista - DTC"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">34</span><span class="string" data-i18n="key-periodo">"periodo"</span>: <span class="string" data-i18n="periodo-3">"abril de 2023 - junho de 2023"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">35</span><span class="string" data-i18n="key-atividades">"atividades"</span>: [</div>
-                        <div class="code-line lvl-4"><span class="line-num">36</span><span class="string" data-i18n="act-15">"VMWARE: Virtualização de servidores físicos."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">37</span><span class="string" data-i18n="act-16">"IPOPP: Instalação e configuração de novos ambientes de processamento."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">38</span><span class="string" data-i18n="act-17">"Processamento de Imagens de Sensoriamento Remoto (IPOPP e MS3): dados dos satélites AQUA, TERRA, NPP, NOAA20, CBERS4, CBERS4-A, AMAZONIA-1 e disponibilização no catálogo."</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">39</span>]</div>
-                        <div class="code-line lvl-2"><span class="line-num">40</span>},</div>
-                        <div class="code-line lvl-2"><span class="line-num">41</span>{</div>
-                        <div class="code-line lvl-3"><span class="line-num">42</span><span class="string" data-i18n="key-empresa">"empresa"</span>: <span class="string">"Datainfo"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">43</span><span class="string" data-i18n="key-cargo">"cargo"</span>: <span class="string" data-i18n="cargo-4">"Técnico de infraestrutura"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">44</span><span class="string" data-i18n="key-periodo">"periodo"</span>: <span class="string" data-i18n="periodo-4">"janeiro de 2023 - junho de 2023"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">45</span><span class="string" data-i18n="key-atividades">"atividades"</span>: [</div>
-                        <div class="code-line lvl-4"><span class="line-num">46</span><span class="string" data-i18n="act-18">"Implementação e configuração de monitoramento com Zabbix."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">47</span><span class="string" data-i18n="act-19">"Formatação, configurações de rede (TCP/IP), serviços, instalação de softwares e manutenção de hardware (Windows, Linux e MacOS)."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">48</span><span class="string" data-i18n="act-20">"Cabeamento estruturado, montagem e desmontagem física de servidores e racks."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">49</span><span class="string" data-i18n="act-21">"Instalação e configuração de Ubuntu Server (pacotes, rede, serviços e RAID), além de testes com fibra óptica e conversores."</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">50</span>]</div>
-                        <div class="code-line lvl-2"><span class="line-num">51</span>},</div>
-                        <div class="code-line lvl-2"><span class="line-num">52</span>{</div>
-                        <div class="code-line lvl-3"><span class="line-num">53</span><span class="string" data-i18n="key-empresa">"empresa"</span>: <span class="string">"Central IT - Governança Corporativa"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">54</span><span class="string" data-i18n="key-cargo">"cargo"</span>: <span class="string" data-i18n="cargo-5">"Técnico de suporte"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">55</span><span class="string" data-i18n="key-periodo">"periodo"</span>: <span class="string" data-i18n="periodo-5">"julho de 2018 - janeiro de 2023 (4 anos 7 meses)"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">56</span><span class="string" data-i18n="key-atividades">"atividades"</span>: [</div>
-                        <div class="code-line lvl-4"><span class="line-num">57</span><span class="string" data-i18n="act-22">"Formatação, rede (TCP/IP), serviços, instalação de softwares e manutenção de hardware (Windows, Linux e MacOS)."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">58</span><span class="string" data-i18n="act-23">"Cabeamento estruturado, VPN, VoIP, montagem de servidores/racks e switches."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">59</span><span class="string" data-i18n="act-24">"Instalação e configuração de Ubuntu Server (RAID), XenServer, Access Point e central de telefonia analógica."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">60</span><span class="string" data-i18n="act-25">"NIS e LDAP: gestão de contas, grupos e permissões."</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">61</span>]</div>
-                        <div class="code-line lvl-2"><span class="line-num">62</span>},</div>
-                        <div class="code-line lvl-2"><span class="line-num">63</span>{</div>
-                        <div class="code-line lvl-3"><span class="line-num">64</span><span class="string" data-i18n="key-empresa">"empresa"</span>: <span class="string">"INPE"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">65</span><span class="string" data-i18n="key-cargo">"cargo"</span>: <span class="string" data-i18n="cargo-6">"Estagiário"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">66</span><span class="string" data-i18n="key-periodo">"periodo"</span>: <span class="string" data-i18n="periodo-6">"dezembro de 2016 - julho de 2018"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">67</span><span class="string" data-i18n="key-atividades">"atividades"</span>: [</div>
-                        <div class="code-line lvl-4"><span class="line-num">68</span><span class="string" data-i18n="act-26">"Windows, Linux e MacOS (formatação, rede TCP/IP, softwares e hardware)."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">69</span><span class="string" data-i18n="act-27">"Cabeamento estruturado em escritórios e datacenters, auxílio em rotinas de backup e produção de informações."</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">70</span>]</div>
-                        <div class="code-line lvl-2"><span class="line-num">71</span>},</div>
-                        <div class="code-line lvl-2"><span class="line-num">72</span>{</div>
-                        <div class="code-line lvl-3"><span class="line-num">73</span><span class="string" data-i18n="key-empresa">"empresa"</span>: <span class="string">"DigitalSat"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">74</span><span class="string" data-i18n="key-cargo">"cargo"</span>: <span class="string" data-i18n="cargo-7">"Auxiliar Técnico"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">75</span><span class="string" data-i18n="key-periodo">"periodo"</span>: <span class="string" data-i18n="periodo-7">"dezembro de 2012 - novembro de 2016"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">76</span><span class="string" data-i18n="key-atividades">"atividades"</span>: [</div>
-                        <div class="code-line lvl-4"><span class="line-num">77</span><span class="string" data-i18n="act-28">"Instalação e manutenção de antenas UHF, SKY, parabólica, internet via rádio, câmeras de segurança, alarmes e cercas elétricas."</span>,</div>
-                        <div class="code-line lvl-4"><span class="line-num">78</span><span class="string" data-i18n="act-29">"Programação de sistemas de alarme, incêndio, CFTV e controle de acesso."</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">79</span>]</div>
-                        <div class="code-line lvl-2"><span class="line-num">80</span>},</div>
-                        <div class="code-line lvl-2"><span class="line-num">81</span>{</div>
-                        <div class="code-line lvl-3"><span class="line-num">82</span><span class="string" data-i18n="key-empresa">"empresa"</span>: <span class="string">"Point Informática"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">83</span><span class="string" data-i18n="key-cargo">"cargo"</span>: <span class="string" data-i18n="cargo-8">"Aprendiz"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">84</span><span class="string" data-i18n="key-periodo">"periodo"</span>: <span class="string" data-i18n="periodo-8">"dezembro de 2011 - dezembro de 2012"</span>,</div>
-                        <div class="code-line lvl-3"><span class="line-num">85</span><span class="string" data-i18n="key-atividades">"atividades"</span>: [</div>
-                        <div class="code-line lvl-4"><span class="line-num">86</span><span class="string" data-i18n="act-30">"Windows, Linux e MacOS (formatação, softwares e hardware), além de atendimento ao cliente."</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">87</span>]</div>
-                        <div class="code-line lvl-2"><span class="line-num">88</span>}</div>
-                        <div class="code-line lvl-1"><span class="line-num">89</span>]</div>
-                        <div class="code-line"><span class="line-num">90</span>}</div>
+                        <div class="code-view">
+                            <div class="code-line"><span class="line-num">1</span>{</div>
+                            <div class="code-line lvl-1"><span class="line-num">2</span><span class="string">"<span data-i18n="key-exp-root">experiência profissional</span>"</span>: [</div>
+                            <div class="code-line lvl-2"><span class="line-num">3</span>{</div>
+                            <div class="code-line lvl-3"><span class="line-num">4</span><span class="string">"<span data-i18n="key-empresa">empresa</span>"</span>: <span class="string">"Central IT - Tecnologia em Negócios"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">5</span><span class="string">"<span data-i18n="key-cargo">cargo</span>"</span>: <span class="string">"<span data-i18n="exp1-cargo">Analista de infraestrutura Junior</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">6</span><span class="string">"<span data-i18n="key-periodo">periodo</span>"</span>: <span class="string">"<span data-i18n="exp1-per">mai. de 2026 - o momento</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">7</span><span class="string">"<span data-i18n="key-resumo">resumo</span>"</span>: <span class="string">"<span data-i18n="exp1-resumo">Sustentação da infraestrutura Linux e das aplicações web de contratos públicos de grande porte (ATI/PE, SES/PE, MP/MA e FBN/RJ), nos ambientes de desenvolvimento, homologação e produção.</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">8</span><span class="string">"<span data-i18n="key-atividades">atividades</span>"</span>: [</div>
+                            <div class="code-line lvl-4"><span class="line-num">9</span><span class="string">"<span data-i18n="exp1-a1">Atendo incidentes em servidores Red Hat, CentOS, Debian, Ubuntu e Windows Server, do diagnóstico pelos logs até a normalização do serviço.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">10</span><span class="string">"<span data-i18n="exp1-a2">Publico aplicações atrás de proxy reverso com HAProxy, Nginx e Apache, incluindo a configuração dos certificados SSL/TLS.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">11</span><span class="string">"<span data-i18n="exp1-a3">Implanto e mantenho servidores de aplicação (Tomcat, JBoss, WildFly, PHP) e CMS (WordPress, Joomla, Moodle, Redmine).</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">12</span><span class="string">"<span data-i18n="exp1-a4">Dou suporte a aplicações em contêiner com Docker.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">13</span><span class="string">"<span data-i18n="exp1-a5">Automatizo rotinas operacionais com Ansible, Shell Script, PowerShell e scripts .bat.</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">14</span>]</div>
+                            <div class="code-line lvl-2"><span class="line-num">15</span>},</div>
+                            <div class="code-line lvl-2"><span class="line-num">16</span>{</div>
+                            <div class="code-line lvl-3"><span class="line-num">17</span><span class="string">"<span data-i18n="key-empresa">empresa</span>"</span>: <span class="string">"Central IT - Tecnologia em Negócios"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">18</span><span class="string">"<span data-i18n="key-cargo">cargo</span>"</span>: <span class="string">"<span data-i18n="exp2-cargo">Técnico de infraestrutura Linux</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">19</span><span class="string">"<span data-i18n="key-periodo">periodo</span>"</span>: <span class="string">"<span data-i18n="exp2-per">jul. de 2023 - abr. de 2026 · 2 anos 10 meses</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">20</span><span class="string">"<span data-i18n="key-atividades">atividades</span>"</span>: [</div>
+                            <div class="code-line lvl-4"><span class="line-num">21</span><span class="string">"<span data-i18n="exp2-a1">Implantei o monitoramento de componentes de infraestrutura com Zabbix e painéis no Grafana.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">22</span><span class="string">"<span data-i18n="exp2-a2">Gerenciei contas, grupos e permissões no LDAP.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">23</span><span class="string">"<span data-i18n="exp2-a3">Emiti e renovei certificados SSL/TLS das aplicações publicadas.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">24</span><span class="string">"<span data-i18n="exp2-a4">Administrei volumes com LVM, usando alocação thick e thin conforme a necessidade de cada servidor.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">25</span><span class="string">"<span data-i18n="exp2-a5">Atuei na resolução de incidentes em servidores Linux e aplicações web, e na configuração de proxy reverso.</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">26</span>]</div>
+                            <div class="code-line lvl-2"><span class="line-num">27</span>},</div>
+                            <div class="code-line lvl-2"><span class="line-num">28</span>{</div>
+                            <div class="code-line lvl-3"><span class="line-num">29</span><span class="string">"<span data-i18n="key-empresa">empresa</span>"</span>: <span class="string">"INPE"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">30</span><span class="string">"<span data-i18n="key-cargo">cargo</span>"</span>: <span class="string">"<span data-i18n="exp3-cargo">Bolsista - DTC</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">31</span><span class="string">"<span data-i18n="key-periodo">periodo</span>"</span>: <span class="string">"<span data-i18n="exp3-per">abr. de 2023 - jun. de 2023 · 3 meses</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">32</span><span class="string">"<span data-i18n="key-atividades">atividades</span>"</span>: [</div>
+                            <div class="code-line lvl-4"><span class="line-num">33</span><span class="string">"<span data-i18n="exp3-a1">Virtualizei servidores físicos com VMware.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">34</span><span class="string">"<span data-i18n="exp3-a2">Instalei e configurei novos ambientes de processamento IPOPP.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">35</span><span class="string">"<span data-i18n="exp3-a3">Processei dados dos satélites AQUA, TERRA, NPP e NOAA-20 (IPOPP) e CBERS-4, CBERS-4A e Amazonia-1 (MS3), disponibilizando as imagens no catálogo.</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">36</span>]</div>
+                            <div class="code-line lvl-2"><span class="line-num">37</span>},</div>
+                            <div class="code-line lvl-2"><span class="line-num">38</span>{</div>
+                            <div class="code-line lvl-3"><span class="line-num">39</span><span class="string">"<span data-i18n="key-empresa">empresa</span>"</span>: <span class="string">"Datainfo"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">40</span><span class="string">"<span data-i18n="key-cargo">cargo</span>"</span>: <span class="string">"<span data-i18n="exp4-cargo">Técnico de infraestrutura</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">41</span><span class="string">"<span data-i18n="key-periodo">periodo</span>"</span>: <span class="string">"<span data-i18n="exp4-per">jan. de 2023 - jun. de 2023 · 6 meses</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">42</span><span class="string">"<span data-i18n="key-atividades">atividades</span>"</span>: [</div>
+                            <div class="code-line lvl-4"><span class="line-num">43</span><span class="string">"<span data-i18n="exp4-a1">Implantei o monitoramento de componentes de infraestrutura com Zabbix.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">44</span><span class="string">"<span data-i18n="exp4-a2">Instalei e configurei Ubuntu Server (pacotes, rede, serviços e RAID).</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">45</span><span class="string">"<span data-i18n="exp4-a3">Fiz a montagem física de servidores e racks, cabeamento estruturado e fibra óptica em datacenter.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">46</span><span class="string">"<span data-i18n="exp4-a4">Dei suporte a estações Windows, Linux e macOS.</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">47</span>]</div>
+                            <div class="code-line lvl-2"><span class="line-num">48</span>},</div>
+                            <div class="code-line lvl-2"><span class="line-num">49</span>{</div>
+                            <div class="code-line lvl-3"><span class="line-num">50</span><span class="string">"<span data-i18n="key-empresa">empresa</span>"</span>: <span class="string">"Central IT - Tecnologia em Negócios"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">51</span><span class="string">"<span data-i18n="key-cargo">cargo</span>"</span>: <span class="string">"<span data-i18n="exp5-cargo">Técnico de suporte</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">52</span><span class="string">"<span data-i18n="key-periodo">periodo</span>"</span>: <span class="string">"<span data-i18n="exp5-per">jul. de 2018 - jan. de 2023 · 4 anos 7 meses</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">53</span><span class="string">"<span data-i18n="key-atividades">atividades</span>"</span>: [</div>
+                            <div class="code-line lvl-4"><span class="line-num">54</span><span class="string">"<span data-i18n="exp5-a1">Instalei e configurei Ubuntu Server, incluindo rede, serviços e RAID.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">55</span><span class="string">"<span data-i18n="exp5-a2">Administrei contas, grupos e permissões em NIS e LDAP.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">56</span><span class="string">"<span data-i18n="exp5-a3">Instalei e configurei XenServer e VPN.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">57</span><span class="string">"<span data-i18n="exp5-a4">Fiz montagem física de servidores e racks, cabeamento estruturado, fibra óptica e configuração básica de switches em datacenter.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">58</span><span class="string">"<span data-i18n="exp5-a5">Dei suporte a estações Windows, Linux e macOS, telefonia VoIP e rede sem fio.</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">59</span>]</div>
+                            <div class="code-line lvl-2"><span class="line-num">60</span>},</div>
+                            <div class="code-line lvl-2"><span class="line-num">61</span>{</div>
+                            <div class="code-line lvl-3"><span class="line-num">62</span><span class="string">"<span data-i18n="key-empresa">empresa</span>"</span>: <span class="string">"INPE"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">63</span><span class="string">"<span data-i18n="key-cargo">cargo</span>"</span>: <span class="string">"<span data-i18n="exp6-cargo">Estagiário</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">64</span><span class="string">"<span data-i18n="key-periodo">periodo</span>"</span>: <span class="string">"<span data-i18n="exp6-per">dez. de 2016 - jul. de 2018 · 1 ano 8 meses</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">65</span><span class="string">"<span data-i18n="key-atividades">atividades</span>"</span>: [</div>
+                            <div class="code-line lvl-4"><span class="line-num">66</span><span class="string">"<span data-i18n="exp6-a1">Dei suporte a estações Windows, Linux e macOS (instalação, rede TCP/IP e hardware).</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">67</span><span class="string">"<span data-i18n="exp6-a2">Fiz cabeamento estruturado em escritório e datacenter.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">68</span><span class="string">"<span data-i18n="exp6-a3">Auxiliei nas rotinas de backup de servidores.</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">69</span>]</div>
+                            <div class="code-line lvl-2"><span class="line-num">70</span>},</div>
+                            <div class="code-line lvl-2"><span class="line-num">71</span>{</div>
+                            <div class="code-line lvl-3"><span class="line-num">72</span><span class="string">"<span data-i18n="key-empresa">empresa</span>"</span>: <span class="string">"DigitalSat"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">73</span><span class="string">"<span data-i18n="key-cargo">cargo</span>"</span>: <span class="string">"<span data-i18n="exp7-cargo">Auxiliar Técnico</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">74</span><span class="string">"<span data-i18n="key-periodo">periodo</span>"</span>: <span class="string">"<span data-i18n="exp7-per">dez. de 2012 - nov. de 2016 · 4 anos</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">75</span><span class="string">"<span data-i18n="key-atividades">atividades</span>"</span>: [</div>
+                            <div class="code-line lvl-4"><span class="line-num">76</span><span class="string">"<span data-i18n="exp7-a1">Instalação e manutenção de antenas UHF, SKY, parabólica, internet via rádio, câmeras de segurança, sistemas de alarme e cercas elétricas.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">77</span><span class="string">"<span data-i18n="exp7-a2">Programação de sistemas de alarme, incêndio, CFTV (Circuito Fechado de Televisão) e controle de acesso.</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">78</span>]</div>
+                            <div class="code-line lvl-2"><span class="line-num">79</span>},</div>
+                            <div class="code-line lvl-2"><span class="line-num">80</span>{</div>
+                            <div class="code-line lvl-3"><span class="line-num">81</span><span class="string">"<span data-i18n="key-empresa">empresa</span>"</span>: <span class="string">"Point Informática"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">82</span><span class="string">"<span data-i18n="key-cargo">cargo</span>"</span>: <span class="string">"<span data-i18n="exp8-cargo">Aprendiz</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">83</span><span class="string">"<span data-i18n="key-periodo">periodo</span>"</span>: <span class="string">"<span data-i18n="exp8-per">dez. de 2011 - dez. de 2012 · 1 ano 1 mês</span>"</span>,</div>
+                            <div class="code-line lvl-3"><span class="line-num">84</span><span class="string">"<span data-i18n="key-atividades">atividades</span>"</span>: [</div>
+                            <div class="code-line lvl-4"><span class="line-num">85</span><span class="string">"<span data-i18n="exp8-a1">Windows, Linux e MacOS: formatação, instalação de softwares, periféricos e manutenção de hardware.</span>"</span>,</div>
+                            <div class="code-line lvl-4"><span class="line-num">86</span><span class="string">"<span data-i18n="exp8-a2">Atendimento ao cliente.</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">87</span>]</div>
+                            <div class="code-line lvl-2"><span class="line-num">88</span>}</div>
+                            <div class="code-line lvl-1"><span class="line-num">89</span>]</div>
+                            <div class="code-line"><span class="line-num">90</span>}</div>
+                        </div>
+                        <div class="card-view">
+                            <h1 class="m-title" data-i18n="m-exp-title">Experiência</h1>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong><span data-i18n="exp1-cargo">Analista de infraestrutura Junior</span></strong><span class="m-badge" data-i18n="m-atual">Atual</span></div>
+                                <div class="m-sub">Central IT - Tecnologia em Negócios · <span data-i18n="exp1-per">mai. de 2026 - o momento</span></div>
+                                <p class="m-text"><span data-i18n="exp1-resumo">Sustentação da infraestrutura Linux e das aplicações web de contratos públicos de grande porte (ATI/PE, SES/PE, MP/MA e FBN/RJ), nos ambientes de desenvolvimento, homologação e produção.</span></p>
+                                <details class="m-details"><summary data-i18n="m-ver-atividades">Ver atividades</summary><ul><li><span data-i18n="exp1-a1">Atendo incidentes em servidores Red Hat, CentOS, Debian, Ubuntu e Windows Server, do diagnóstico pelos logs até a normalização do serviço.</span></li><li><span data-i18n="exp1-a2">Publico aplicações atrás de proxy reverso com HAProxy, Nginx e Apache, incluindo a configuração dos certificados SSL/TLS.</span></li><li><span data-i18n="exp1-a3">Implanto e mantenho servidores de aplicação (Tomcat, JBoss, WildFly, PHP) e CMS (WordPress, Joomla, Moodle, Redmine).</span></li><li><span data-i18n="exp1-a4">Dou suporte a aplicações em contêiner com Docker.</span></li><li><span data-i18n="exp1-a5">Automatizo rotinas operacionais com Ansible, Shell Script, PowerShell e scripts .bat.</span></li></ul></details>
+                            </div>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong><span data-i18n="exp2-cargo">Técnico de infraestrutura Linux</span></strong></div>
+                                <div class="m-sub">Central IT - Tecnologia em Negócios · <span data-i18n="exp2-per">jul. de 2023 - abr. de 2026 · 2 anos 10 meses</span></div>
+                                
+                                <details class="m-details"><summary data-i18n="m-ver-atividades">Ver atividades</summary><ul><li><span data-i18n="exp2-a1">Implantei o monitoramento de componentes de infraestrutura com Zabbix e painéis no Grafana.</span></li><li><span data-i18n="exp2-a2">Gerenciei contas, grupos e permissões no LDAP.</span></li><li><span data-i18n="exp2-a3">Emiti e renovei certificados SSL/TLS das aplicações publicadas.</span></li><li><span data-i18n="exp2-a4">Administrei volumes com LVM, usando alocação thick e thin conforme a necessidade de cada servidor.</span></li><li><span data-i18n="exp2-a5">Atuei na resolução de incidentes em servidores Linux e aplicações web, e na configuração de proxy reverso.</span></li></ul></details>
+                            </div>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong><span data-i18n="exp3-cargo">Bolsista - DTC</span></strong></div>
+                                <div class="m-sub">INPE · <span data-i18n="exp3-per">abr. de 2023 - jun. de 2023 · 3 meses</span></div>
+                                
+                                <details class="m-details"><summary data-i18n="m-ver-atividades">Ver atividades</summary><ul><li><span data-i18n="exp3-a1">Virtualizei servidores físicos com VMware.</span></li><li><span data-i18n="exp3-a2">Instalei e configurei novos ambientes de processamento IPOPP.</span></li><li><span data-i18n="exp3-a3">Processei dados dos satélites AQUA, TERRA, NPP e NOAA-20 (IPOPP) e CBERS-4, CBERS-4A e Amazonia-1 (MS3), disponibilizando as imagens no catálogo.</span></li></ul></details>
+                            </div>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong><span data-i18n="exp4-cargo">Técnico de infraestrutura</span></strong></div>
+                                <div class="m-sub">Datainfo · <span data-i18n="exp4-per">jan. de 2023 - jun. de 2023 · 6 meses</span></div>
+                                
+                                <details class="m-details"><summary data-i18n="m-ver-atividades">Ver atividades</summary><ul><li><span data-i18n="exp4-a1">Implantei o monitoramento de componentes de infraestrutura com Zabbix.</span></li><li><span data-i18n="exp4-a2">Instalei e configurei Ubuntu Server (pacotes, rede, serviços e RAID).</span></li><li><span data-i18n="exp4-a3">Fiz a montagem física de servidores e racks, cabeamento estruturado e fibra óptica em datacenter.</span></li><li><span data-i18n="exp4-a4">Dei suporte a estações Windows, Linux e macOS.</span></li></ul></details>
+                            </div>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong><span data-i18n="exp5-cargo">Técnico de suporte</span></strong></div>
+                                <div class="m-sub">Central IT - Tecnologia em Negócios · <span data-i18n="exp5-per">jul. de 2018 - jan. de 2023 · 4 anos 7 meses</span></div>
+                                
+                                <details class="m-details"><summary data-i18n="m-ver-atividades">Ver atividades</summary><ul><li><span data-i18n="exp5-a1">Instalei e configurei Ubuntu Server, incluindo rede, serviços e RAID.</span></li><li><span data-i18n="exp5-a2">Administrei contas, grupos e permissões em NIS e LDAP.</span></li><li><span data-i18n="exp5-a3">Instalei e configurei XenServer e VPN.</span></li><li><span data-i18n="exp5-a4">Fiz montagem física de servidores e racks, cabeamento estruturado, fibra óptica e configuração básica de switches em datacenter.</span></li><li><span data-i18n="exp5-a5">Dei suporte a estações Windows, Linux e macOS, telefonia VoIP e rede sem fio.</span></li></ul></details>
+                            </div>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong><span data-i18n="exp6-cargo">Estagiário</span></strong></div>
+                                <div class="m-sub">INPE · <span data-i18n="exp6-per">dez. de 2016 - jul. de 2018 · 1 ano 8 meses</span></div>
+                                
+                                <details class="m-details"><summary data-i18n="m-ver-atividades">Ver atividades</summary><ul><li><span data-i18n="exp6-a1">Dei suporte a estações Windows, Linux e macOS (instalação, rede TCP/IP e hardware).</span></li><li><span data-i18n="exp6-a2">Fiz cabeamento estruturado em escritório e datacenter.</span></li><li><span data-i18n="exp6-a3">Auxiliei nas rotinas de backup de servidores.</span></li></ul></details>
+                            </div>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong><span data-i18n="exp7-cargo">Auxiliar Técnico</span></strong></div>
+                                <div class="m-sub">DigitalSat · <span data-i18n="exp7-per">dez. de 2012 - nov. de 2016 · 4 anos</span></div>
+                                
+                                <details class="m-details"><summary data-i18n="m-ver-atividades">Ver atividades</summary><ul><li><span data-i18n="exp7-a1">Instalação e manutenção de antenas UHF, SKY, parabólica, internet via rádio, câmeras de segurança, sistemas de alarme e cercas elétricas.</span></li><li><span data-i18n="exp7-a2">Programação de sistemas de alarme, incêndio, CFTV (Circuito Fechado de Televisão) e controle de acesso.</span></li></ul></details>
+                            </div>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong><span data-i18n="exp8-cargo">Aprendiz</span></strong></div>
+                                <div class="m-sub">Point Informática · <span data-i18n="exp8-per">dez. de 2011 - dez. de 2012 · 1 ano 1 mês</span></div>
+                                
+                                <details class="m-details"><summary data-i18n="m-ver-atividades">Ver atividades</summary><ul><li><span data-i18n="exp8-a1">Windows, Linux e MacOS: formatação, instalação de softwares, periféricos e manutenção de hardware.</span></li><li><span data-i18n="exp8-a2">Atendimento ao cliente.</span></li></ul></details>
+                            </div>
+                        </div>
                     </div>
 
                     <div id="page-formacao" class="page-content">
+                        <div class="code-view">
                         <div class="code-line"><span class="line-num">1</span><span class="keyword">&lt;html&gt;</span></div>
                         <div class="code-line lvl-1"><span class="line-num">2</span><span class="keyword">&lt;body&gt;</span></div>
                         <div class="code-line lvl-2"><span class="line-num">3</span><span class="keyword">&lt;h1&gt;</span></div>
@@ -1299,98 +1591,169 @@
                         <div class="code-line lvl-2"><span class="line-num">13</span><span class="keyword">&lt;/div&gt;</span></div>
                         <div class="code-line lvl-1"><span class="line-num">14</span><span class="keyword">&lt;/body&gt;</span></div>
                         <div class="code-line"><span class="line-num">15</span><span class="keyword">&lt;/html&gt;</span></div>
+                        </div>
+                        <div class="card-view">
+                            <h1 class="m-title" data-i18n="m-formacao-title">Formação</h1>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong>Faculdade de Tecnologia de São Paulo - FATEC-SP</strong></div>
+                                <div class="m-sub" data-i18n="formacao-curso">Tecnólogo em Análise e Desenvolvimento de Sistemas (2015 - 2019)</div>
+                            </div>
+                        </div>
                     </div>
 
                     <div id="page-certificados" class="page-content">
-                        <div class="code-line"><span class="line-num">1</span><span class="keyword" data-i18n="key-licencas">licencas_e_certificados</span>:</div>
-                        <div class="code-line lvl-1"><span class="line-num">2</span><span class="keyword" data-i18n="key-certificados">certificados</span>:</div>
-                        <div class="code-line lvl-2"><span class="line-num">3</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-1">"Fundamentos de Inteligência Artificial"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">4</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"Blip Academy"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">5</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">6</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"640986c4a55cbcbbd3006d4b"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">7</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-2">"Design Gráfico"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">8</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">9</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">10</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"0c37d017ce98c9eb0de5ab5704bfe1e7"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">11</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-3">"Leadership Communication"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">12</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">13</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">14</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"22c8948edd758d7f5fcd8d18d1d09531"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">15</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-4">"Java Fundamentos"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">16</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">17</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">18</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"688b657ab05fa13200e229a6f7c565af"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">19</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-5">"Inteligência Artificial e Computacional"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">20</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">21</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">22</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"aee63721c5cba8978024a7197d72c537"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">23</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-6">"User Experience"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">24</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">25</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">26</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"eac1759d832a55852535feaf1c3dc97d"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">27</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-7">"Soluções Tecnológicas Emergentes"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">28</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">29</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">30</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"2c6924a01af0792bfa32d6760f542522"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">31</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-8">"Mobile Marketing"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">32</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">33</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">34</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"530630bf5c5ac3bd819c31172304797b"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">35</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-9">"Gestão Financeira de Empresas"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">36</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">37</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">38</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"99eedbe37ab3a5fa3f73d85c404deeb7"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">39</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-10">"Gestão de Infraestrutura de TI"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">40</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">41</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">42</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"d770a4094e531cc258b891bb1008a212"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">43</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-11">"Customer Experience Management"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">44</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">45</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">46</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"afede3b55aefe49353a499b50163518d"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">47</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-12">"Cloud Fundamentals, Administration and Solution Architect"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">48</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">49</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">50</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"180c7e40144401f4a2be8a8c8c433557"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">51</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-13">"DevOps"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">52</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">53</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">54</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"cfc67701a745526566ad81160d75f84a"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">55</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-14">"Marketing em Plataformas de Social Media"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">56</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">57</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">58</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"a12a6162ebbf6f0fb4d0e81997edfaa1"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">59</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-15">"Design Thinking"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">60</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">61</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">62</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"3a0db5e693e984f8d5f9ab18b6581eee"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">63</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-16">"Business Intelligence (BI)"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">64</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">65</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">66</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"4703c438b0fa72fd40fc571f79e17f97"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">67</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-17">"Cybersecurity"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">68</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">69</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">70</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"691e8d94ed036d611b1ac42f16069e7b"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">71</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-18">"Blockchain Advanced"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">72</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">73</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">74</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"94ffec0bdae0edba2ec6463db0d78e8f"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">75</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-19">"Python"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">76</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">77</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">78</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"6f06f9c5a5f9f6ab3a1f7ebb6017832c"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">79</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-20">"Linux Fundamentos"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">80</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">81</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">82</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"2c43445d035d7c5d594d6fa7e95fd84a"</span></div>
-                        <div class="code-line lvl-2"><span class="line-num">83</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string" data-i18n="cert-nome-21">"Big Data"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">84</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">85</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string" data-i18n="cert-emitida">"ago de 2024"</span></div>
-                        <div class="code-line lvl-3"><span class="line-num">86</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"a91222c547d24b787584d47e29705b4a"</span></div>
+                        <div class="code-view">
+                            <div class="code-line"><span class="line-num">1</span><span class="keyword" data-i18n="key-licencas">licencas_e_certificados</span>:</div>
+                            <div class="code-line lvl-1"><span class="line-num">2</span><span class="keyword" data-i18n="key-certificados">certificados</span>:</div>
+                            <div class="code-line lvl-2"><span class="line-num">3</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string">"LPIC-1: Linux Administrator"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">4</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"Linux Professional Institute (LPI)"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">5</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string">"<span data-i18n="cert-lpic-emitida">nov de 2026</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">6</span><span class="keyword" data-i18n="key-expira">expira</span>: <span class="string">"<span data-i18n="cert-lpic-expira">nov de 2031</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">7</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"LPI000706297"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">8</span>url: <a class="string yaml-link" href="https://cs.lpi.org/caf/Xamman/certification/verify/LPI000706297/bcer2jp2qm" target="_blank" rel="noreferrer">"lpi.org/v/LPI000706297/bcer2jp2qm"</a></div>
+                            <div class="code-line lvl-2"><span class="line-num">9</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string">"<span data-i18n="curso1-nome">Fundamentos de Inteligência Artificial</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">10</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"Blip Academy"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">11</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string">"<span data-i18n="cert-emitida">ago de 2024</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">12</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"640986c4a55cbcbbd3006d4b"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">13</span>url: <a class="string yaml-link" href="https://mycourse.app/jnWqQC7tKkhSsy117" target="_blank" rel="noreferrer">"mycourse.app/jnWqQC7tKkhSsy117"</a></div>
+                            <div class="code-line lvl-2"><span class="line-num">14</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string">"<span data-i18n="curso2-nome">Inteligência Artificial e Computacional</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">15</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">16</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string">"<span data-i18n="cert-emitida">ago de 2024</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">17</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"aee63721c5cba8978024a7197d72c537"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">18</span>url: <a class="string yaml-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121994/aee63721c5cba8978024a7197d72c537/certificado.png" target="_blank" rel="noreferrer">"on.fiap.com.br/pluginfile.php/…ertificado.png"</a></div>
+                            <div class="code-line lvl-2"><span class="line-num">19</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string">"<span data-i18n="curso3-nome">Gestão de Infraestrutura de TI</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">20</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">21</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string">"<span data-i18n="cert-emitida">ago de 2024</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">22</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"d770a4094e531cc258b891bb1008a212"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">23</span>url: <a class="string yaml-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121972/d770a4094e531cc258b891bb1008a212/certificado.png" target="_blank" rel="noreferrer">"on.fiap.com.br/pluginfile.php/…ertificado.png"</a></div>
+                            <div class="code-line lvl-2"><span class="line-num">24</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string">"Cloud Fundamentals, Administration and Solution Architect"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">25</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">26</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string">"<span data-i18n="cert-emitida">ago de 2024</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">27</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"180c7e40144401f4a2be8a8c8c433557"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">28</span>url: <a class="string yaml-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121969/180c7e40144401f4a2be8a8c8c433557/certificado.png" target="_blank" rel="noreferrer">"on.fiap.com.br/pluginfile.php/…ertificado.png"</a></div>
+                            <div class="code-line lvl-2"><span class="line-num">29</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string">"DevOps"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">30</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">31</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string">"<span data-i18n="cert-emitida">ago de 2024</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">32</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"cfc67701a745526566ad81160d75f84a"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">33</span>url: <a class="string yaml-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121922/cfc67701a745526566ad81160d75f84a/certificado.png" target="_blank" rel="noreferrer">"on.fiap.com.br/pluginfile.php/…ertificado.png"</a></div>
+                            <div class="code-line lvl-2"><span class="line-num">34</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string">"Cybersecurity"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">35</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">36</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string">"<span data-i18n="cert-emitida">ago de 2024</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">37</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"691e8d94ed036d611b1ac42f16069e7b"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">38</span>url: <a class="string yaml-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121916/691e8d94ed036d611b1ac42f16069e7b/certificado.png" target="_blank" rel="noreferrer">"on.fiap.com.br/pluginfile.php/…ertificado.png"</a></div>
+                            <div class="code-line lvl-2"><span class="line-num">39</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string">"Python"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">40</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">41</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string">"<span data-i18n="cert-emitida">ago de 2024</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">42</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"6f06f9c5a5f9f6ab3a1f7ebb6017832c"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">43</span>url: <a class="string yaml-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121895/6f06f9c5a5f9f6ab3a1f7ebb6017832c/certificado.png" target="_blank" rel="noreferrer">"on.fiap.com.br/pluginfile.php/…ertificado.png"</a></div>
+                            <div class="code-line lvl-2"><span class="line-num">44</span>- <span class="keyword" data-i18n="key-nome">nome</span>: <span class="string">"<span data-i18n="curso8-nome">Linux Fundamentos</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">45</span><span class="keyword" data-i18n="key-instituicao">instituicao</span>: <span class="string">"FIAP"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">46</span><span class="keyword" data-i18n="key-emitida">emitida</span>: <span class="string">"<span data-i18n="cert-emitida">ago de 2024</span>"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">47</span><span class="keyword" data-i18n="key-codigo">codigo</span>: <span class="string">"2c43445d035d7c5d594d6fa7e95fd84a"</span></div>
+                            <div class="code-line lvl-3"><span class="line-num">48</span>url: <a class="string yaml-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121894/2c43445d035d7c5d594d6fa7e95fd84a/certificado.png" target="_blank" rel="noreferrer">"on.fiap.com.br/pluginfile.php/…ertificado.png"</a></div>
+                        </div>
+                        <div class="card-view">
+                            <h1 class="m-title" data-i18n="m-cursos-title">Cursos e certificados</h1>
+                            <a class="m-card m-card-link" href="https://mycourse.app/jnWqQC7tKkhSsy117" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong><span data-i18n="curso1-nome">Fundamentos de Inteligência Artificial</span></strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">Blip Academy · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121994/aee63721c5cba8978024a7197d72c537/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong><span data-i18n="curso2-nome">Inteligência Artificial e Computacional</span></strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121972/d770a4094e531cc258b891bb1008a212/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong><span data-i18n="curso3-nome">Gestão de Infraestrutura de TI</span></strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121969/180c7e40144401f4a2be8a8c8c433557/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong>Cloud Fundamentals, Administration and Solution Architect</strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121922/cfc67701a745526566ad81160d75f84a/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong>DevOps</strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121916/691e8d94ed036d611b1ac42f16069e7b/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong>Cybersecurity</strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121895/6f06f9c5a5f9f6ab3a1f7ebb6017832c/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong>Python</strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121894/2c43445d035d7c5d594d6fa7e95fd84a/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong><span data-i18n="curso8-nome">Linux Fundamentos</span></strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div id="page-certificacoes" class="page-content">
+                        <div class="certs-page">
+                            <div class="md-h1" data-i18n="certs-title">Certificações</div>
+                            <div class="md-sub" data-i18n="certs-sub">Certificações profissionais com verificação oficial.</div>
+
+                            <div class="cert-card">
+                                <div class="cert-card-badge">
+                                    <a href="https://www.credly.com/badges/a6f77942-93a7-469e-bde7-5c491ef10b68" target="_blank" rel="noreferrer"><img src="https://images.credly.com/size/340x340/images/c0ffb784-86af-4e2e-8f97-fe4fff1aa57a/blob.png" onerror="this.onerror=null;this.src='certs/lpic1-badge.png'" alt="Medalha LPIC-1"></a>
+                                </div>
+                                <div>
+                                    <h3>LPIC-1 — Linux Administrator</h3>
+                                    <div class="cert-issuer">Linux Professional Institute (LPI)</div>
+                                    <dl class="cert-meta">
+                                        <dt data-i18n="certs-k-emitida">emitida:</dt><dd data-i18n="certs-v-emitida">9 de novembro de 2026</dd>
+                                        <dt data-i18n="certs-k-expira">expira:</dt><dd data-i18n="certs-v-expira">novembro de 2031</dd>
+                                        <dt data-i18n="certs-k-id">lpi_id:</dt><dd>LPI000706297</dd>
+                                        <dt data-i18n="certs-k-codigo">verificacao:</dt><dd>bcer2jp2qm</dd>
+                                    </dl>
+                                    <div class="cert-actions">
+                                        <a class="cert-btn primary" href="https://www.credly.com/badges/a6f77942-93a7-469e-bde7-5c491ef10b68" target="_blank" rel="noreferrer">🏅 <span data-i18n="certs-btn-credly">Medalha no Credly</span></a>
+                                        <a class="cert-btn" href="https://cs.lpi.org/caf/Xamman/certification/verify/LPI000706297/bcer2jp2qm" target="_blank" rel="noreferrer">✔ <span data-i18n="certs-btn-lpi">Verificar no LPI</span></a>
+                                        <a class="cert-btn" href="certs/LPIC-1.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-view">
+                                <h2 class="m-title m-title-sm" data-i18n="m-cursos-title">Cursos e certificados</h2>
+                            <a class="m-card m-card-link" href="https://mycourse.app/jnWqQC7tKkhSsy117" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong><span data-i18n="curso1-nome">Fundamentos de Inteligência Artificial</span></strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">Blip Academy · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121994/aee63721c5cba8978024a7197d72c537/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong><span data-i18n="curso2-nome">Inteligência Artificial e Computacional</span></strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121972/d770a4094e531cc258b891bb1008a212/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong><span data-i18n="curso3-nome">Gestão de Infraestrutura de TI</span></strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121969/180c7e40144401f4a2be8a8c8c433557/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong>Cloud Fundamentals, Administration and Solution Architect</strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121922/cfc67701a745526566ad81160d75f84a/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong>DevOps</strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121916/691e8d94ed036d611b1ac42f16069e7b/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong>Cybersecurity</strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121895/6f06f9c5a5f9f6ab3a1f7ebb6017832c/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong>Python</strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            <a class="m-card m-card-link" href="https://on.fiap.com.br/pluginfile.php/1/local_nanocourses/certificado_nanocourse/121894/2c43445d035d7c5d594d6fa7e95fd84a/certificado.png" target="_blank" rel="noreferrer">
+                                <div class="m-card-head"><strong><span data-i18n="curso8-nome">Linux Fundamentos</span></strong><i class="m-arrow">›</i></div>
+                                <div class="m-sub">FIAP · <span data-i18n="m-emitida-ago24">Emitido em ago. de 2024</span></div>
+                            </a>
+                            </div>
+                        </div>
                     </div>
 
                     <div id="page-contatos" class="page-content">
+                        <h1 class="m-title card-only" data-i18n="m-contatos-title">Contatos</h1>
                         <div class="contacts-page">
                             <a class="contact-card" href="mailto:vl.grilo19@gmail.com"><img src="icons/contact-email.svg" alt=""><span><strong>E-mail</strong><small>vl.grilo19@gmail.com</small></span><i class="contact-arrow">›</i></a>
                             <a class="contact-card" href="https://www.linkedin.com/in/victor-grilo" target="_blank" rel="noreferrer"><img src="icons/contact-linkedin.svg" alt=""><span><strong>LinkedIn</strong><small>linkedin.com/in/victor-grilo</small></span><i class="contact-arrow">›</i></a>
@@ -1413,6 +1776,13 @@
             </div>
         </div>
     </div>
+
+    <nav class="m-nav">
+        <button class="m-nav-item active" data-page="home" onclick="openFile('home')"><img src="icons/icon-files.svg" alt=""><span data-i18n="m-nav-home">Início</span></button>
+        <button class="m-nav-item" data-page="experiencia" onclick="openFile('experiencia')"><img src="icons/ext-json.svg" alt=""><span data-i18n="m-nav-exp">Experiência</span></button>
+        <button class="m-nav-item" data-page="certificacoes" onclick="openFile('certificacoes')"><img src="icons/ext-md.svg" alt=""><span data-i18n="m-nav-certs">Certificações</span></button>
+        <button class="m-nav-item" data-page="contatos" onclick="openFile('contatos')"><img src="icons/icon-email.svg" alt=""><span data-i18n="m-nav-contatos">Contatos</span></button>
+    </nav>
 
     <div class="lang-modal-backdrop" id="langModalBackdrop" onclick="closeLangModal()">
         <div class="lang-modal" role="dialog" aria-modal="true" onclick="handleLangModalClick(event)">
@@ -1523,62 +1893,98 @@
             'key-instituicao': 'institution',
             'key-emitida': 'issued',
             'key-codigo': 'code',
-            'cargo-1': 'Junior Infrastructure Analyst',
-            'cargo-2': 'Linux Infrastructure Technician',
-            'cargo-3': 'Scholarship Holder - DTC',
-            'cargo-4': 'Infrastructure Technician',
-            'cargo-5': 'Support Technician',
-            'cargo-6': 'Intern',
-            'cargo-7': 'Technical Assistant',
-            'cargo-8': 'Apprentice',
-            'periodo-1': 'May 2026 - Present',
-            'periodo-2': 'July 2023 - June 2026',
-            'periodo-3': 'April 2023 - June 2023',
-            'periodo-4': 'January 2023 - June 2023',
-            'periodo-5': 'July 2018 - January 2023 (4 years 7 months)',
-            'periodo-6': 'December 2016 - July 2018',
-            'periodo-7': 'December 2012 - November 2016',
-            'periodo-8': 'December 2011 - December 2012',
-            'act-1': 'Administration, configuration and support of Linux operating systems (Ubuntu, Debian, RedHat, CentOS) and Microsoft Windows Server.',
-            'act-2': 'Incident resolution on servers and technical support for web applications and CMS platforms (WordPress, Joomla, Moodle, Redmine).',
-            'act-3': 'Configuration and support of reverse proxy using HAProxy, Apache and Nginx.',
-            'act-4': 'Development of scripts for routine automation using Ansible, ShellScript, PowerShell and batch files (.bat).',
-            'act-5': 'Implementation, configuration and support of web and application servers (Apache, Nginx, PHP, Tomcat, JBoss and WildFly).',
-            'act-6': 'Support and maintenance of containerized applications using Docker.',
-            'act-7': 'Support for large contracts and bimodal IT infrastructure, including ATI/PE, MP/MA, SES/PE and FBN/RJ.',
-            'act-8': 'Administration, configuration and support of Linux operating systems.',
-            'act-9': 'Incident resolution on Linux servers and support for web applications.',
-            'act-10': 'Configuration and support of reverse proxy.',
-            'act-11': 'Management of accounts, groups and permissions in LDAP, including creation, modification and deletion.',
-            'act-12': 'Implementation and configuration of infrastructure component monitoring using Zabbix and Grafana.',
-            'act-13': 'Creation and renewal of SSL/TLS certificates.',
-            'act-14': 'Management of logical volumes with conventional allocation (thick provisioning) and optimized allocation (thin provisioning) through LVM.',
-            'act-15': 'VMWARE: Virtualization of physical servers.',
-            'act-16': 'IPOPP: Installation and configuration of new processing environments.',
-            'act-17': 'Remote Sensing Image Processing (IPOPP and MS3): data from AQUA, TERRA, NPP, NOAA20, CBERS4, CBERS4-A, AMAZONIA-1 satellites and catalog publishing.',
-            'act-18': 'Implementation and configuration of monitoring with Zabbix.',
-            'act-19': 'Formatting, network configuration (TCP/IP), services, software installation and hardware maintenance (Windows, Linux and MacOS).',
-            'act-20': 'Structured cabling, physical assembly and disassembly of servers and racks.',
-            'act-21': 'Installation and configuration of Ubuntu Server (packages, network, services and RAID), as well as fiber optic testing and converters.',
-            'act-22': 'Formatting, network (TCP/IP), services, software installation and hardware maintenance (Windows, Linux and MacOS).',
-            'act-23': 'Structured cabling, VPN, VoIP, assembly of servers/racks and switches.',
-            'act-24': 'Installation and configuration of Ubuntu Server (RAID), XenServer, Access Point and analog telephony switchboard.',
-            'act-25': 'NIS and LDAP: management of accounts, groups and permissions.',
-            'act-26': 'Windows, Linux and MacOS (formatting, TCP/IP network, software and hardware).',
-            'act-27': 'Structured cabling in offices and data centers, assistance with backup routines and information production.',
-            'act-28': 'Installation and maintenance of UHF antennas, satellite dishes, radio internet, security cameras, alarms and electric fences.',
-            'act-29': 'Programming of alarm, fire, CCTV and access control systems.',
-            'act-30': 'Windows, Linux and MacOS (formatting, software and hardware), as well as customer service.',
             'cert-emitida': 'Aug 2024',
-            'cert-nome-1': 'Artificial Intelligence Fundamentals',
-            'cert-nome-2': 'Graphic Design',
-            'cert-nome-4': 'Java Fundamentals',
-            'cert-nome-5': 'Artificial and Computational Intelligence',
-            'cert-nome-7': 'Emerging Technology Solutions',
-            'cert-nome-9': 'Business Financial Management',
-            'cert-nome-10': 'IT Infrastructure Management',
-            'cert-nome-14': 'Social Media Marketing',
-            'cert-nome-20': 'Linux Fundamentals'
+            'm-atual': 'Current',
+            'm-role': 'Linux Infrastructure Analyst',
+            'm-ver-atividades': 'View activities',
+            'm-ver-credencial': 'View credential',
+            'm-expira': 'Expires Nov 2031',
+            'm-cursos-title': 'Courses and certificates',
+            'm-exp-title': 'Experience',
+            'm-about-title': 'About me',
+            'm-formacao-title': 'Education',
+            'm-contatos-title': 'Contacts',
+            'm-nav-home': 'Home',
+            'm-nav-exp': 'Experience',
+            'm-nav-certs': 'Certifications',
+            'm-nav-contatos': 'Contacts',
+            'm-card-sobre': 'About',
+            'm-card-exp': 'Experience',
+            'm-card-formacao': 'Education',
+            'm-card-certs': 'Certifications',
+            'm-card-cursos': 'Courses',
+            'm-card-contatos': 'Contacts',
+            'm-voltar': 'Back',
+            'key-resumo': 'summary',
+            'key-expira': 'expires',
+            'm-emitida-ago24': 'Issued Aug 2024',
+            'certs-k-expira': 'expires:',
+            'certs-v-expira': 'November 2031',
+            'exp1-cargo': 'Junior Infrastructure Analyst',
+            'exp1-per': 'May 2026 - Present',
+            'exp1-resumo': 'Support of Linux infrastructure and web applications for large public-sector contracts (ATI/PE, SES/PE, MP/MA and FBN/RJ), across development, staging and production environments.',
+            'exp1-a1': 'I handle incidents on Red Hat, CentOS, Debian, Ubuntu and Windows Server, from log-based diagnosis to service recovery.',
+            'exp1-a2': 'I publish applications behind reverse proxies with HAProxy, Nginx and Apache, including SSL/TLS certificate setup.',
+            'exp1-a3': 'I deploy and maintain application servers (Tomcat, JBoss, WildFly, PHP) and CMS platforms (WordPress, Joomla, Moodle, Redmine).',
+            'exp1-a4': 'I support containerized applications with Docker.',
+            'exp1-a5': 'I automate operational routines with Ansible, Shell Script, PowerShell and .bat scripts.',
+            'exp2-cargo': 'Linux Infrastructure Technician',
+            'exp2-per': 'Jul 2023 - Apr 2026 · 2 yrs 10 mos',
+            'exp2-a1': 'Implemented infrastructure monitoring with Zabbix and Grafana dashboards.',
+            'exp2-a2': 'Managed accounts, groups and permissions in LDAP.',
+            'exp2-a3': 'Issued and renewed SSL/TLS certificates for published applications.',
+            'exp2-a4': 'Managed LVM volumes, using thick and thin provisioning according to each server\'s needs.',
+            'exp2-a5': 'Resolved incidents on Linux servers and web applications, and configured reverse proxies.',
+            'exp3-cargo': 'Research Fellow - DTC',
+            'exp3-per': 'Apr 2023 - Jun 2023 · 3 mos',
+            'exp3-a1': 'Virtualized physical servers with VMware.',
+            'exp3-a2': 'Installed and configured new IPOPP processing environments.',
+            'exp3-a3': 'Processed data from the AQUA, TERRA, NPP and NOAA-20 (IPOPP) and CBERS-4, CBERS-4A and Amazonia-1 (MS3) satellites, publishing the images to the catalog.',
+            'exp4-cargo': 'Infrastructure Technician',
+            'exp4-per': 'Jan 2023 - Jun 2023 · 6 mos',
+            'exp4-a1': 'Implemented infrastructure monitoring with Zabbix.',
+            'exp4-a2': 'Installed and configured Ubuntu Server (packages, network, services and RAID).',
+            'exp4-a3': 'Physically assembled servers and racks, structured cabling and fiber optics in the datacenter.',
+            'exp4-a4': 'Supported Windows, Linux and macOS workstations.',
+            'exp5-cargo': 'Support Technician',
+            'exp5-per': 'Jul 2018 - Jan 2023 · 4 yrs 7 mos',
+            'exp5-a1': 'Installed and configured Ubuntu Server, including network, services and RAID.',
+            'exp5-a2': 'Managed accounts, groups and permissions in NIS and LDAP.',
+            'exp5-a3': 'Installed and configured XenServer and VPN.',
+            'exp5-a4': 'Physically assembled servers and racks, structured cabling, fiber optics and basic switch configuration in the datacenter.',
+            'exp5-a5': 'Supported Windows, Linux and macOS workstations, VoIP telephony and wireless networks.',
+            'exp6-cargo': 'Intern',
+            'exp6-per': 'Dec 2016 - Jul 2018 · 1 yr 8 mos',
+            'exp6-a1': 'Supported Windows, Linux and macOS workstations (installation, TCP/IP networking and hardware).',
+            'exp6-a2': 'Did structured cabling in offices and the datacenter.',
+            'exp6-a3': 'Assisted with server backup routines.',
+            'exp7-cargo': 'Technical Assistant',
+            'exp7-per': 'Dec 2012 - Nov 2016 · 4 yrs',
+            'exp7-a1': 'Installation and maintenance of UHF, SKY and satellite antennas, radio internet, security cameras, alarm systems and electric fences.',
+            'exp7-a2': 'Programming of alarm, fire, CCTV (closed-circuit television) and access control systems.',
+            'exp8-cargo': 'Apprentice',
+            'exp8-per': 'Dec 2011 - Dec 2012 · 1 yr 1 mo',
+            'exp8-a1': 'Windows, Linux and macOS: formatting, software and peripheral installation, and hardware maintenance.',
+            'exp8-a2': 'Customer service.',
+            'cert-lpic-emitida': 'Nov 2026',
+            'cert-lpic-expira': 'Nov 2031',
+            'curso1-nome': 'Artificial Intelligence Fundamentals',
+            'cert-emitida': 'Aug 2024',
+            'curso2-nome': 'Artificial and Computational Intelligence',
+            'curso3-nome': 'IT Infrastructure Management',
+            'curso8-nome': 'Linux Fundamentals',
+            'file-certificacoes': 'certifications.md',
+            'home-badge-tag': '✔ Verified certification · Nov 2026',
+            'certs-title': 'Certifications',
+            'certs-sub': 'Professional certifications with official verification.',
+            'certs-k-emitida': 'issued:',
+            'certs-k-id': 'lpi_id:',
+            'certs-k-codigo': 'verification:',
+            'certs-v-emitida': 'November 9, 2026',
+            'certs-btn-credly': 'Badge on Credly',
+            'certs-btn-lpi': 'Verify at LPI',
+            'certs-btn-pdf': 'Certificate (PDF)',
+            'certs-preview': 'Click to open the certificate PDF',
         };
 
         let currentLang = 'pt';
@@ -1679,6 +2085,7 @@
             experiencia: ['experiencia.json', 'icons/ext-json.svg', 'json', 'file-experiencia'],
             formacao: ['formacao.html', 'icons/ext-html.svg', 'html', 'file-formacao'],
             certificados: ['certificados.yaml', 'icons/ext-yaml.svg', 'yaml', 'file-certificados'],
+            certificacoes: ['certificacoes.md', 'icons/ext-md.svg', 'md', 'file-certificacoes'],
             contatos: ['contatos.md', 'icons/contact-email.svg', 'contatos', 'file-contatos']
         };
         let tabHistory = ['home'];
@@ -1752,6 +2159,14 @@
             if (window.innerWidth <= 640) {
                 toggleSidebar(false);
             }
+            syncMobileNav(fileName);
+        }
+
+        function syncMobileNav(fileName) {
+            const navPage = fileName === 'certificados' ? 'certificacoes' : fileName;
+            document.querySelectorAll('.m-nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === navPage));
+            document.getElementById('mBack').classList.toggle('show', fileName !== 'home');
+            document.getElementById('home-cards').classList.toggle('show', fileName === 'home');
         }
 
         function closeFile(fileName) {
@@ -1797,6 +2212,7 @@
         }
 
         initI18n();
+        syncMobileNav('home');
         atualizarDataHora();
         setInterval(atualizarDataHora, 1000);
         updateTabNav();
