@@ -1214,6 +1214,38 @@
             .cert-card { background: var(--m-card); border-color: var(--m-border); border-radius: 14px; }
             .contacts-page .contact-card { background: var(--m-card); border-color: var(--m-border); border-radius: 14px; }
         }
+        /* ===== Homelab ===== */
+        .hl-comment { color: var(--syntax-green); }
+        .hl-list { margin: 10px 0 0 18px; color: #c8c8cc; font-size: 14px; }
+        .hl-list li { margin-bottom: 6px; }
+        .hl-arch { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 980px; margin: 34px 0 0 60px; }
+        .hl-arch h2 { color: white; font-size: 17px; font-weight: 600; margin-bottom: 14px; }
+        .hl-flow { display: flex; align-items: center; }
+        .hl-node { padding: 12px 14px; background: var(--bg-tabs); border: 1px solid #3c3c3c; border-radius: 8px; line-height: 1.35; }
+        .hl-node strong, .hl-host-head strong { color: white; font-size: 14px; font-weight: 600; }
+        .hl-node strong, .hl-node small, .hl-node em { display: block; }
+        .hl-node small, .hl-host-head small { color: #a0a0a0; font-size: 12px; }
+        .hl-node em { color: var(--syntax-blue); font-size: 11px; font-style: normal; font-weight: 600; }
+        .hl-arrow { position: relative; flex: 0 0 34px; height: 1px; margin: 0 6px; background: #858585; }
+        .hl-arrow::after { content: ''; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border: solid #858585; border-width: 1px 1px 0 0; transform: rotate(45deg); }
+        .hl-host { flex: 1; min-width: 0; padding: 14px; background: var(--bg-sidebar); border: 1px solid #e57000; border-radius: 12px; }
+        .hl-host-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 12px; }
+        .hl-host-head img { width: 20px; height: 20px; }
+        .hl-guests { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .hl-zone { color: #b8b8b8; font-size: 12px; margin-bottom: 8px; }
+        .hl-lan { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #5a5a5a; }
+        @media (max-width: 900px) {
+            .hl-arch { margin-left: 0; }
+            .hl-flow { flex-direction: column; align-items: stretch; }
+            .hl-flow > .hl-node { text-align: center; }
+            .hl-arrow { flex: 0 0 24px; width: 1px; height: 24px; margin: 5px auto; }
+            .hl-arrow::after { right: -3px; top: auto; bottom: 0; transform: rotate(135deg); }
+        }
+        @media (max-width: 640px) {
+            .hl-arch { margin-top: 22px; }
+            .hl-node { background: var(--m-card); border-color: var(--m-border); }
+            .hl-host { background: transparent; }
+        }
     </style>
 </head>
 
@@ -1319,6 +1351,9 @@
                     <li class="file-item" onclick="openFile('experiencia')">
                         <span class="file-icon"><img src="icons/ext-json.svg" alt="json"></span> <span class="file-name" data-i18n="file-experiencia">experiencia.json</span>
                     </li>
+                    <li class="file-item" onclick="openFile('homelab')">
+                        <span class="file-icon"><img src="icons/ext-yaml.svg" alt="yaml"></span> <span class="file-name">homelab.yaml</span>
+                    </li>
                     <li class="file-item" onclick="openFile('formacao')">
                         <span class="file-icon"><img src="icons/ext-html.svg" alt="html"></span> <span class="file-name" data-i18n="file-formacao">formacao.html</span>
                     </li>
@@ -1364,10 +1399,11 @@
                             <div><strong>LPIC-1 · Linux Administrator</strong><span data-i18n="home-badge-tag">✔ Certificação verificada · nov 2026</span></div>
                             <i class="m-arrow">›</i>
                         </div>
-                        <div class="m-chips"><span class="m-chip"><img src="icons/tech-linux.svg" alt="">Linux</span><span class="m-chip"><img src="icons/tech-haproxy.svg" alt="">HAProxy</span><span class="m-chip"><img src="icons/tech-apache.svg" alt="">Apache</span><span class="m-chip"><img src="icons/tech-nginx.svg" alt="">Nginx</span><span class="m-chip"><img src="icons/tech-docker.svg" alt="">Docker</span><span class="m-chip"><img src="icons/tech-zabbix.svg" alt="">Zabbix</span><span class="m-chip"><img src="icons/tech-grafana.svg" alt="">Grafana</span><span class="m-chip"><img src="icons/tech-automacao.svg" alt=""><span data-i18n="tech-automacao">Automação</span></span></div>
+                        <div class="m-chips"><span class="m-chip"><img src="icons/tech-linux.svg" alt="">Linux</span><span class="m-chip"><img src="icons/tech-haproxy.svg" alt="">HAProxy</span><span class="m-chip"><img src="icons/tech-apache.svg" alt="">Apache</span><span class="m-chip"><img src="icons/tech-nginx.svg" alt="">Nginx</span><span class="m-chip"><img src="icons/tech-docker.svg" alt="">Docker</span><span class="m-chip"><img src="icons/tech-proxmox.svg" alt="">Proxmox</span><span class="m-chip"><img src="icons/tech-zabbix.svg" alt="">Zabbix</span><span class="m-chip"><img src="icons/tech-grafana.svg" alt="">Grafana</span><span class="m-chip"><img src="icons/tech-automacao.svg" alt=""><span data-i18n="tech-automacao">Automação</span></span></div>
                         <div class="m-grid">
                             <div class="m-tile" onclick="openFile('about')"><img src="icons/icon-user.svg" alt=""><span data-i18n="m-card-sobre">Sobre</span></div>
                             <div class="m-tile" onclick="openFile('experiencia')"><img src="icons/ext-json.svg" alt=""><span data-i18n="m-card-exp">Experiência</span></div>
+                            <div class="m-tile" onclick="openFile('homelab')"><img src="icons/tech-proxmox.svg" alt=""><span>Homelab</span></div>
                             <div class="m-tile" onclick="openFile('formacao')"><img src="icons/ext-html.svg" alt=""><span data-i18n="m-card-formacao">Formação</span></div>
                             <div class="m-tile" onclick="openFile('certificacoes')"><img src="icons/ext-md.svg" alt=""><span data-i18n="m-card-certs">Certificações</span></div>
                             <div class="m-tile" onclick="openFile('contatos')"><img src="icons/contact-email.svg" alt=""><span data-i18n="m-card-contatos">Contatos</span></div>
@@ -1386,6 +1422,7 @@
                                 <div class="tech-icon-wrapper"><img class="emoji" src="icons/tech-apache.svg" alt="Apache"><span>Apache</span></div>
                                 <div class="tech-icon-wrapper"><img class="emoji" src="icons/tech-nginx.svg" alt="Nginx"><span>Nginx</span></div>
                                 <div class="tech-icon-wrapper"><img class="emoji" src="icons/tech-docker.svg" alt="Docker"><span>Docker</span></div>
+                                <div class="tech-icon-wrapper"><img class="emoji" src="icons/tech-proxmox.svg" alt="Proxmox"><span>Proxmox</span></div>
                                 <div class="tech-icon-wrapper"><img class="emoji" src="icons/tech-zabbix.svg" alt="Zabbix"><span>Zabbix</span></div>
                                 <div class="tech-icon-wrapper"><img class="emoji" src="icons/tech-grafana.svg" alt="Grafana"><span>Grafana</span></div>
                                 <div class="tech-icon-wrapper"><img class="emoji" src="icons/tech-automacao.svg" alt="Automação"><span data-i18n="tech-automacao">Automação</span></div>
@@ -1601,6 +1638,62 @@
                                 <div class="m-sub">Point Informática · <span data-i18n="exp8-per">dez. de 2011 - dez. de 2012 · 1 ano 1 mês</span></div>
                                 
                                 <details class="m-details"><summary data-i18n="m-ver-atividades">Ver atividades</summary><ul><li><span data-i18n="exp8-a1">Windows, Linux e MacOS: formatação, instalação de softwares, periféricos e manutenção de hardware.</span></li><li><span data-i18n="exp8-a2">Atendimento ao cliente.</span></li></ul></details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="page-homelab" class="page-content">
+                        <div class="code-view">
+                            <div class="code-line"><span class="line-num">1</span><span class="hl-comment"><span data-i18n="hl-comment"># Projeto pessoal</span></span></div>
+                            <div class="code-line"><span class="line-num">2</span><span class="keyword">homelab</span>:</div>
+                            <div class="code-line lvl-1"><span class="line-num">3</span><span class="keyword"><span data-i18n="hl-k-desc">descricao</span></span>: <span class="string">"<span data-i18n="hl-desc">Servidor de virtualização que mantenho em casa, ligado 24/7, com VMs e containers separados por função.</span>"</span></div>
+                            <div class="code-line lvl-1"><span class="line-num">4</span><span class="keyword"><span data-i18n="hl-k-virt">virtualizacao</span></span>:</div>
+                            <div class="code-line lvl-2"><span class="line-num">5</span>- <span class="string">"<span data-i18n="hl-v1">Proxmox VE com máquinas virtuais (KVM) e containers LXC</span>"</span></div>
+                            <div class="code-line lvl-2"><span class="line-num">6</span>- <span class="string">"<span data-i18n="hl-v2">Storage LVM-thin para os discos e HD separado para backups</span>"</span></div>
+                            <div class="code-line lvl-1"><span class="line-num">7</span><span class="keyword"><span data-i18n="hl-k-serv">servicos</span></span>:</div>
+                            <div class="code-line lvl-2"><span class="line-num">8</span>- <span class="string">"<span data-i18n="hl-s1">Home Assistant OS em VM: automação da casa, integrado ao Proxmox, a dispositivos IoT e a uma impressora 3D</span>"</span></div>
+                            <div class="code-line lvl-2"><span class="line-num">9</span>- <span class="string">"<span data-i18n="hl-s2">Docker Compose em VM Debian: aplicações self-hosted, com aviso de novas versões das imagens via MQTT</span>"</span></div>
+                            <div class="code-line lvl-2"><span class="line-num">10</span>- <span class="string">"<span data-i18n="hl-s3">NetBox em LXC: inventário dos dispositivos e controle de endereços IP (IPAM)</span>"</span></div>
+                            <div class="code-line lvl-2"><span class="line-num">11</span>- <span class="string">"<span data-i18n="hl-s4">Speedtest Tracker em LXC: histórico da qualidade do link de internet</span>"</span></div>
+                            <div class="code-line lvl-1"><span class="line-num">12</span><span class="keyword"><span data-i18n="hl-k-acc">acesso_externo</span></span>:</div>
+                            <div class="code-line lvl-2"><span class="line-num">13</span>- <span class="string">"<span data-i18n="hl-a1">Publicação por Cloudflare Tunnel, sem abrir portas no roteador</span>"</span></div>
+                            <div class="code-line lvl-2"><span class="line-num">14</span>- <span class="string">"<span data-i18n="hl-a2">Túneis isolados por serviço e 2FA nas aplicações sensíveis</span>"</span></div>
+                            <div class="code-line lvl-2"><span class="line-num">15</span>- <span class="string">"<span data-i18n="hl-a3">NetBox e Speedtest Tracker acessíveis só pela rede local</span>"</span></div>
+                            <div class="code-line lvl-1"><span class="line-num">16</span><span class="keyword">stack</span>: [<span class="string">Proxmox VE</span>, <span class="string">KVM</span>, <span class="string">LXC</span>, <span class="string">Debian</span>, <span class="string">Docker</span>, <span class="string">Cloudflare Tunnel</span>, <span class="string">NetBox</span>, <span class="string">Home Assistant</span>, <span class="string">MQTT</span>]</div>
+                        </div>
+                        <div class="card-view">
+                            <h1 class="m-title">Homelab</h1>
+                            <div class="m-card">
+                                <div class="m-sub"><span data-i18n="hl-sub">Projeto pessoal · virtualização e serviços self-hosted</span></div>
+                                <p class="m-text"><span data-i18n="hl-desc">Servidor de virtualização que mantenho em casa, ligado 24/7, com VMs e containers separados por função.</span></p>
+                            </div>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong><span data-i18n="hl-t-virt">Virtualização</span></strong></div>
+                                <ul class="hl-list"><li><span data-i18n="hl-v1">Proxmox VE com máquinas virtuais (KVM) e containers LXC</span></li><li><span data-i18n="hl-v2">Storage LVM-thin para os discos e HD separado para backups</span></li></ul>
+                            </div>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong><span data-i18n="hl-t-serv">Serviços</span></strong></div>
+                                <ul class="hl-list"><li><span data-i18n="hl-s1">Home Assistant OS em VM: automação da casa, integrado ao Proxmox, a dispositivos IoT e a uma impressora 3D</span></li><li><span data-i18n="hl-s2">Docker Compose em VM Debian: aplicações self-hosted, com aviso de novas versões das imagens via MQTT</span></li><li><span data-i18n="hl-s3">NetBox em LXC: inventário dos dispositivos e controle de endereços IP (IPAM)</span></li><li><span data-i18n="hl-s4">Speedtest Tracker em LXC: histórico da qualidade do link de internet</span></li></ul>
+                            </div>
+                            <div class="m-card">
+                                <div class="m-card-head"><strong><span data-i18n="hl-t-acc">Acesso externo</span></strong></div>
+                                <ul class="hl-list"><li><span data-i18n="hl-a1">Publicação por Cloudflare Tunnel, sem abrir portas no roteador</span></li><li><span data-i18n="hl-a2">Túneis isolados por serviço e 2FA nas aplicações sensíveis</span></li><li><span data-i18n="hl-a3">NetBox e Speedtest Tracker acessíveis só pela rede local</span></li></ul>
+                            </div>
+                        </div>
+                        <div class="hl-arch">
+                            <h2><span data-i18n="hl-arch">Arquitetura</span></h2>
+                            <div class="hl-flow">
+                                <div class="hl-node"><strong><span data-i18n="hl-d-net">Internet</span></strong></div>
+                                <i class="hl-arrow" aria-hidden="true"></i>
+                                <div class="hl-node"><strong>Cloudflare Tunnel</strong></div>
+                                <i class="hl-arrow" aria-hidden="true"></i>
+                                <div class="hl-host">
+                                    <div class="hl-host-head"><img src="icons/tech-proxmox.svg" alt=""><strong>Proxmox VE</strong><small><span data-i18n="hl-d-host">servidor de virtualização</span></small></div>
+                                    <div class="hl-zone"><span data-i18n="hl-d-pub">Publicado pelo túnel</span></div>
+                                    <div class="hl-guests"><div class="hl-node"><em>VM</em><strong>Home Assistant</strong><small><span data-i18n="hl-d-ha">automação</span></small></div><div class="hl-node"><em>VM</em><strong>Debian + Docker</strong><small><span data-i18n="hl-d-dk">aplicações</span></small></div></div>
+                                    <div class="hl-zone hl-lan"><span data-i18n="hl-d-lan">Só na rede local</span></div>
+                                    <div class="hl-guests"><div class="hl-node"><em>LXC</em><strong>NetBox</strong><small><span data-i18n="hl-d-nb">inventário e IPAM</span></small></div><div class="hl-node"><em>LXC</em><strong>Speedtest Tracker</strong><small><span data-i18n="hl-d-st">qualidade do link</span></small></div></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1908,6 +2001,34 @@
             'm-emitida-ago24': 'Issued Aug 2024',
             'certs-k-expira': 'expires:',
             'certs-v-expira': 'November 2031',
+            'hl-desc': 'Virtualization server I run at home 24/7, with VMs and containers separated by role.',
+            'hl-v1': 'Proxmox VE with virtual machines (KVM) and LXC containers',
+            'hl-v2': 'LVM-thin storage for guest disks and a separate drive for backups',
+            'hl-s1': 'Home Assistant OS on a VM: home automation, integrated with Proxmox, IoT devices and a 3D printer',
+            'hl-s2': 'Docker Compose on a Debian VM: self-hosted applications, with new image version alerts over MQTT',
+            'hl-s3': 'NetBox on LXC: device inventory and IP address management (IPAM)',
+            'hl-s4': 'Speedtest Tracker on LXC: internet link quality history',
+            'hl-a1': 'Published through Cloudflare Tunnel, with no open ports on the router',
+            'hl-a2': 'Separate tunnels per service and 2FA on sensitive applications',
+            'hl-a3': 'NetBox and Speedtest Tracker reachable only from the local network',
+            'hl-d-pub': 'Published through the tunnel',
+            'hl-d-lan': 'Local network only',
+            'hl-k-desc': 'description',
+            'hl-k-virt': 'virtualization',
+            'hl-k-serv': 'services',
+            'hl-k-acc': 'external_access',
+            'hl-t-virt': 'Virtualization',
+            'hl-t-serv': 'Services',
+            'hl-t-acc': 'External access',
+            'hl-comment': '# Personal project',
+            'hl-sub': 'Personal project · virtualization and self-hosted services',
+            'hl-arch': 'Architecture',
+            'hl-d-net': 'Internet',
+            'hl-d-host': 'virtualization server',
+            'hl-d-ha': 'automation',
+            'hl-d-dk': 'applications',
+            'hl-d-nb': 'inventory and IPAM',
+            'hl-d-st': 'link quality',
             'exp1-cargo': 'Junior Infrastructure Analyst',
             'exp1-per': 'May 2026 - Present',
             'exp1-resumo': 'Support of Linux infrastructure and web applications for large public-sector contracts (ATI/PE, SES/PE, MP/MA and FBN/RJ), across development, staging and production environments.',
@@ -2085,6 +2206,7 @@
             home: ['home.jsx', 'icons/ext-jsx.svg', 'jsx', null],
             about: ['sobre.html', 'icons/ext-html.svg', 'html', 'file-about'],
             experiencia: ['experiencia.json', 'icons/ext-json.svg', 'json', 'file-experiencia'],
+            homelab: ['homelab.yaml', 'icons/ext-yaml.svg', 'yaml', null],
             formacao: ['formacao.html', 'icons/ext-html.svg', 'html', 'file-formacao'],
             certificacoes: ['certificacoes e cursos.md', 'icons/ext-md.svg', 'md', 'file-certificacoes'],
             contatos: ['contatos.md', 'icons/contact-email.svg', 'contatos', 'file-contatos']
