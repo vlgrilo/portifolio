@@ -1058,6 +1058,7 @@
 
         /* ===== Página de certificações ===== */
         .certs-page { font-family: 'Segoe UI', sans-serif; max-width: 900px; }
+        .certs-page .md-h2 { color: var(--syntax-blue); font-size: 18px; font-weight: 600; margin: 34px 0 4px; }
         .certs-page .md-h1 { color: var(--syntax-blue); font-size: 22px; font-weight: 600; margin-bottom: 4px; }
         .certs-page .md-h1::before { content: '# '; color: var(--text-muted); }
         .certs-page .md-sub { color: var(--text-muted); font-size: 13px; margin-bottom: 22px; }
@@ -1070,6 +1071,13 @@
             border: 1px solid #3c3c3c;
             border-radius: 12px;
         }
+        .md-h2 { color: white; font-size: 20px; margin: 34px 0 4px; }
+        .courses-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+        .course-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--bg-sidebar); border: 1px solid #3c3c3c; border-radius: 10px; }
+        .course-info { display: flex; flex-direction: column; gap: 3px; }
+        .course-info strong { color: white; font-size: 14.5px; }
+        .course-info small { color: var(--text-muted); font-size: 12.5px; }
+        @media (max-width: 640px) { .course-row { flex-direction: column; align-items: stretch; } }
         .cert-card-badge img { width: 150px; height: 150px; object-fit: contain; }
         .cert-card h3 { color: white; font-size: 20px; line-height: 1.3; margin-bottom: 4px; }
         .home-badge strong { line-height: 1.3; }
@@ -1660,6 +1668,59 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="md-h2" data-i18n="courses-title">Cursos complementares</div>
+                            <div class="md-sub" data-i18n="courses-sub">Nano Courses FIAP e Blip Academy (2024).</div>
+                            <div class="courses-list">
+                                <div class="course-row">
+                                    <div class="course-info"><strong>Cybersecurity</strong><small>FIAP · 120h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/fiap-cybersecurity.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                                <div class="course-row">
+                                    <div class="course-info"><strong>Cloud Fundamentals, Administration and Solution Architect</strong><small>FIAP · 80h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/fiap-cloud-fundamentals-administration-and-solution-architect.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                                <div class="course-row">
+                                    <div class="course-info"><strong>Python</strong><small>FIAP · 80h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/fiap-python.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                                <div class="course-row">
+                                    <div class="course-info"><strong>Inteligência Artificial e Computacional</strong><small>FIAP · 80h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/fiap-inteligencia-artificial-e-computacional.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                                <div class="course-row">
+                                    <div class="course-info"><strong>DevOps &amp; Agile Culture</strong><small>FIAP · 60h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/fiap-devops-agile-culture.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                                <div class="course-row">
+                                    <div class="course-info"><strong>Big Data &amp; Analytics</strong><small>FIAP · 60h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/fiap-big-data-analytics.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                                <div class="course-row">
+                                    <div class="course-info"><strong>Linux Fundamentos</strong><small>FIAP · 40h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/fiap-linux-fundamentos.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                                <div class="course-row">
+                                    <div class="course-info"><strong>Business Intelligence (BI)</strong><small>FIAP · 40h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/fiap-business-intelligence-bi.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                                <div class="course-row">
+                                    <div class="course-info"><strong>Soluções Tecnológicas Emergentes</strong><small>FIAP · 40h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/fiap-solucoes-tecnologicas-emergentes.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                                <div class="course-row">
+                                    <div class="course-info"><strong>Design Thinking</strong><small>FIAP · 40h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/fiap-design-thinking.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                                <div class="course-row">
+                                    <div class="course-info"><strong>Gestão de Infraestrutura de TI</strong><small>FIAP · 20h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/fiap-gestao-de-infraestrutura-de-ti.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                                <div class="course-row">
+                                    <div class="course-info"><strong>Fundamentos de Inteligência Artificial</strong><small>Blip Academy · 2h · <span data-i18n="courses-concl">concluído em 2024</span></small></div>
+                                    <a class="cert-btn" href="certs/cursos/blip-academy-fundamentos-de-inteligencia-artificial.pdf" target="_blank" rel="noreferrer">📄 <span data-i18n="certs-btn-pdf">Certificado (PDF)</span></a>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1900,6 +1961,9 @@
             'certs-btn-credly': 'Badge on Credly',
             'certs-btn-lpi': 'Verify at LPI',
             'certs-btn-pdf': 'Certificate (PDF)',
+            'courses-title': 'Complementary courses',
+            'courses-sub': 'FIAP Nano Courses and Blip Academy (2024).',
+            'courses-concl': 'completed in 2024',
             'certs-preview': 'Click to open the certificate PDF',
         };
 
